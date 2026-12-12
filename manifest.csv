@@ -1,0 +1,13 @@
+taxon,lineage,csv,fasta
+spiralis,Encapsulated,../data/GCA_001447595.1.csv,../data/GCA_001447595.1_T1_ISS3_r1.0.fna
+nativa,Encapsulated,../data/GCA_001447565.2.csv,../data/GCA_001447565.2_T2_ISS10_r1.1.fna
+britovi,Encapsulated,../data/GCA_001447585.1.csv,../data/GCA_001447585.1_T3_ISS120_r1.0.fna
+murrelli,Encapsulated,../data/GCA_001447425.1.csv,../data/GCA_001447425.1_T5_ISS417_r1.0.fna
+nelsoni,Encapsulated,../data/GCA_001447455.1.csv,../data/GCA_001447455.1_T7_ISS37_r1.0.fna
+T8,Encapsulated,../data/GCA_001447745.1.csv,../data/GCA_001447745.1_T8_ISS272_r1.0.fna
+T9,Encapsulated,../data/GCA_001447505.1.csv,../data/GCA_001447505.1_T9_ISS409_r1.0.fna
+patagoniensis,Encapsulated,../data/GCA_001447655.1.csv,../data/GCA_001447655.1_T12_ISS2496_r1.0.fna
+T6,Encapsulated,../data/GCA_001447435.1.csv,../data/GCA_001447435.1_T6_ISS34_r1.0.fna
+pseudospiralis,Non-encapsulated,../data/GCA_001447575.1.csv,../data/GCA_001447575.1_T4_ISS470_r1.0.fna
+papuae,Non-encapsulated,../data/GCA_001447755.1.csv,../data/GCA_001447755.1_T10_ISS1980_r1.0.fna
+zimbabwensis,Non-encapsulated,../data/GCA_001447665.1.csv,../data/GCA_001447665.1_T11_ISS1029_r1.0.fna
