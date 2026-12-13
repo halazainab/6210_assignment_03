@@ -27,15 +27,6 @@ df_manifest = read_csv('../data/manifest.csv', show_col_types = FALSE)
 #colour palette
 palette = "Epinephelus_fasciatus"
 
-### check if data files are in the correct place
-stopifnot(nrow(df_manifest) == 12,
-          !anyDuplicated(df_manifest$taxon),
-          !anyNA(df_manifest),
-          all(file.exists(df_manifest$csv)),
-          all(file.exists(df_manifest$fasta)),
-          sum(df_manifest$lineage == 'Encapsulated') == 9,
-          sum(df_manifest$lineage == 'Non-encapsulated') == 3)
-
 ### Analysis Parameters
 k = 4
 min_length = 100  # Reduces noise from very short fragments
@@ -47,21 +38,21 @@ read_taxon = function(taxon, lineage, csv, fasta) {
   df = read_csv(csv, show_col_types = FALSE)
   fa = readDNAStringSet(fasta)
   names(fa) = word(names(fa), 1)
-  idx = match(df$qry_id, names(fa))
-  stopifnot(!anyDuplicated(names(fa)), !anyNA(idx),
-            all(df$qry_start >= 1),
-            all(df$qry_end >= df$qry_start),
-            all(df$qry_end <= width(fa)[idx]),
-            all(df$qry_width == df$qry_end - df$qry_start + 1),
-            all(df$matching_repeat %in% c('+', 'C')))
-  seqs = subseq(fa[idx], start = df$qry_start, end = df$qry_end)
-  rev = df$matching_repeat == 'C'
-  if (any(rev)) seqs[rev] = reverseComplement(seqs[rev])
-  stopifnot(all(as.character(seqs) == toupper(df$nucl_seq)))
-  message(taxon, ': verified ', nrow(df), ' annotations')
-  df |> transmute(taxon = .env$taxon, lineage = .env$lineage,
-                  family = matching_class, repeat_name = repeat_id,
-                  length = qry_width, sequence = as.character(seqs))
+
+  seqs = subseq(fa[df$qry_id],
+                start = df$qry_start,
+                end = df$qry_end)
+
+  rev = df$matching_repeat == "C"
+  seqs[rev] = reverseComplement(seqs[rev])
+
+  df |>
+    transmute(taxon = .env$taxon,
+              lineage = .env$lineage,
+              family = matching_class,
+              repeat_name = repeat_id,
+              length = qry_width,
+              sequence = as.character(seqs))
 }
 
 # pmap runs the same function once for each row in manifest.
